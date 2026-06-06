@@ -1,0 +1,319 @@
+  /* CONFIGURAÇÕES GERAIS E PALETA DE CORES */
+:root {
+    --cor-fundo: #121214;
+    --cor-card: #1a1a1e;
+    --cor-principal: #ff5722; /* Laranja Neon Top */
+    --cor-texto: #ffffff;
+    --cor-texto-secundario: #a8a8b3;
+    --fonte-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-principal);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+   /* CABECALHO E NAVEGAÇÃO (CONSISTENTE)*/
+header {
+    background-color: var(--cor-card);
+    border-bottom: 2px solid var(--cor-principal);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--cor-principal);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: var(--cor-texto);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    font-size: 1rem;
+}
+
+nav a:hover {
+    color: var(--cor-principal);
+}
+
+    /* CONTEÚDO PRINCIPAL */
+main {
+    flex: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* Banner */
+.hero {
+    text-align: center;
+    padding: 4rem 1rem;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=1200&q=80') no-repeat center/cover;
+    border-radius: 8px;
+    margin-bottom: 3rem;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.hero p {
+    color: var(--cor-texto-secundario);
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.btn-cta {
+    background-color: var(--cor-principal);
+    color: white;
+    padding: 0.8rem 2rem;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: transform 0.2s;
+    display: inline-block;
+}
+
+.btn-cta:hover {
+    transform: scale(1.05);
+}
+
+/* Seções de Destaque */
+.section-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--cor-principal);
+    margin: 0.5rem auto 0;
+}
+
+/* Produtos (Cards) */
+.produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.card-produto {
+    background-color: var(--cor-card);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #2a2a30;
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-produto:hover {
+    transform: translateY(-5px);
+    border-color: var(--cor-principal);
+}
+
+/* Imagem */
+.card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background-color: #121214;
+    padding: 12px;
+}
+
+.card-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-info h3 {
+    margin-bottom: 0.5rem;
+}
+
+.card-info p {
+    color: var(--cor-texto-secundario);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    flex-grow: 1;
+}
+
+.preco {
+    font-size: 1.4rem;
+    color: var(--cor-principal);
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+/* Tabela de Especificações */
+.tabela-especificacoes {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+    background-color: var(--cor-card);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tabela-especificacoes th, .tabela-especificacoes td {
+    padding: 1rem;
+    text-align: left;
+}
+
+.tabela-especificacoes th {
+    background-color: var(--cor-principal);
+    color: white;
+}
+
+.tabela-especificacoes tr:nth-child(even) {
+    background-color: #222226;
+}
+
+/* FORMULÁRIOS (LOGIN E CADASTRO) */
+.form-container {
+    max-width: 450px;
+    margin: 4rem auto;
+    background-color: var(--cor-card);
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    border-top: 4px solid var(--cor-principal);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--cor-texto-secundario);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 4px;
+    border: 1px solid #3a3a42;
+    background-color: var(--cor-fundo);
+    color: white;
+    font-size: 1rem;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--cor-principal);
+}
+
+.btn-form {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: var(--cor-principal);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-form:hover {
+    background-color: #e04e1d;
+}
+
+.form-redirect {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--cor-texto-secundario);
+}
+
+.form-redirect a {
+    color: var(--cor-principal);
+    text-decoration: none;
+}
+
+/* RODAPÉ (CONSISTENTE) */
+
+footer {
+    background-color: var(--cor-card);
+    padding: 2rem 1rem;
+    text-align: center;
+    border-top: 1px solid #2a2a30;
+    margin-top: auto;
+    color: var(--cor-texto-secundario);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+    }
+    
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    
+    .tabela-especificacoes {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+
+
